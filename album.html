@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#8f1638" />
+    <meta name="description" content="Un álbum de recuerdos para Carolina. Añade fotos y videos especiales." />
+    <title>Nuestro álbum · Carolina TeAmo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="album.css" />
+    <script src="album-assets.js" defer></script>
+    <script src="album.js" defer></script>
+  </head>
+  <body>
+    <main class="album-shell">
+      <a class="back-link" href="./index.html">← Volver al calendario</a>
+      <header class="album-heading">
+        <p class="eyebrow">DÍA 2 · RECUERDOS NUESTROS</p>
+        <h1>Nuestro álbum<br /><em>de momentos bonitos.</em></h1>
+        <p class="intro">Un lugar para guardar las fotos y videos que cuentan nuestra historia. Añade todos los recuerdos que quieras. Toca cualquier foto para verla en grande; desliza o usa las flechas para pasar a otra.</p>
+      </header>
+
+      <section class="add-panel" aria-labelledby="add-title">
+        <div class="add-icon" aria-hidden="true">✳</div>
+        <div class="add-copy">
+          <h2 id="add-title">Sigamos llenándolo</h2>
+          <p>Puedes elegir fotos o videos, o importar de una vez todos los archivos de la carpeta <code>fotos/album</code>.</p>
+        </div>
+        <div class="add-actions">
+          <button class="button button-primary" id="choose-files" type="button">Elegir fotos y videos</button>
+          <button class="button button-secondary" id="choose-folder" type="button">Importar carpeta del álbum</button>
+          <input id="files-input" type="file" accept="image/*,video/*" multiple hidden />
+          <input id="folder-input" type="file" accept="image/*,video/*" multiple webkitdirectory directory hidden />
+        </div>
+      </section>
+
+      <div class="gallery-heading">
+        <h2>Recuerdos guardados</h2>
+        <span id="item-count" class="item-count">0 recuerdos</span>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <section id="gallery" class="gallery" aria-label="Fotos y videos del álbum"></section>
+      <section id="empty-state" class="empty-state">
+        <div class="empty-ornament" aria-hidden="true">♡</div>
+        <h2>El álbum espera su primer recuerdo</h2>
+        <p>Coloca tus archivos en <code>CarolinaReg/fotos/album</code> y usa «Importar carpeta del álbum», o selecciónalos directamente.</p>
+      </section>
+      <footer class="album-footer"><span>Hecho con mucho amor para Carolina</span><span>Los recuerdos se guardan en este navegador.</span></footer>
+    </main>
+  </body>
+</html>

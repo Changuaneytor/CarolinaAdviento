@@ -1,0 +1,143 @@
+const surprises = [
+  { title: "Una carta para ti", paragraphs: [
+    "Carolina, mi amor hermoso:",
+    "Quise regalarte este calendario de Adviento. Me dolía no poder regalarte todos los que quieres, pero tampoco quería dejarte sin una sorpresita de mi corazón cada día.",
+    "La verdad, me tomó más tiempo del que quería. Sin Claude no habría sabido cómo hacerlo, pero ya está listo: preparé cada día con todo mi amor, en cajitas virtuales con la forma de este corazón que late por ti.",
+    "Y tranquila: no todo será virtual; varias sorpresas serán en persona. Esta es la introducción al calendario. Espero que ames estas sorpresas tanto como yo te amo a ti, mi cielo."
+  ], signoff: "Con amor,\nSergio" },
+  { title: "Nuestro álbum de fotos", paragraphs: [
+    "Hoy toca volver a esos momentos que guardamos en fotos. Cada imagen tiene una historia y me encanta que tantas de mis favoritas sean contigo.",
+    "Ponle nombre a cada foto y a cada recuerdito que tenemos los dos."
+  ], album: true },
+  { title: "Tu chocolate favorito", message: "Quiero invitarte a algo rico, pero esta vez tú eliges: ¿se te antoja más un chocolate Dubai o un Jet?", choices: ["Dubai", "Jet"] },
+  { title: "Una canción para ti", message: "Te dedico esta canción, me recuerda a ti.", videoId: "jOL3mQWrOYs", videoUrl: "https://www.youtube.com/watch?v=jOL3mQWrOYs" },
+  { title: "Cupón para una noche de pelis", message: "Puedes escoger cuándo quieres nuestra noche de pelis, la película que quieras y el lugar: el cine o la casa. Y, si los dos queremos, con final feliz y en la pose que tú quieras.", coupon: true },
+  { title: "Un deseo pequeñito", message: "Pide un deseo para esta Navidad. Guárdalo cerquita del corazón y date permiso de imaginarlo cumplido." },
+  { title: "Dulce pausa", message: "Busca algo rico, sírvete un pedacito y disfrútalo despacio. Esta pausa también cuenta como un plan." },
+  { title: "La foto favorita", message: "Vuelve a una foto de este año que te haga sonreír. Qué bonito todo lo que has vivido para llegar hasta aquí." },
+  { title: "Una vuelta bajo las luces", message: "Si puedes, sal a dar un paseo y mira las luces de tu barrio. Si no, asómate un momento: diciembre también pasa por la ventana." },
+  { title: "Gracias por estar", message: "Dile gracias a alguien por algo sencillo que suele pasar desapercibido. La gratitud se vuelve todavía más bonita cuando se comparte." },
+  { title: "Una noche acogedora", message: "Esta noche elige una película que ya conozcas, ponte cómoda y deja que el mundo espere un ratito." },
+  { title: "Un recuerdo que abriga", message: "Piensa en una Navidad que recuerdes con cariño. ¿Qué detalle la hacía especial? Tal vez puedas traer un poquito de eso a hoy." },
+  { title: "Tu lista de cosas buenas", message: "Anota tres cosas pequeñas que hayan salido bien últimamente. No tienen que ser extraordinarias para merecer un lugar en la lista." },
+  { title: "Un ratito al aire libre", message: "Respira profundo junto a una ventana o da una vuelta corta. A veces el mejor regalo es hacer espacio para volver a empezar." },
+  { title: "Un brindis adelantado", message: "Brinda por ti y por todo lo que has superado este año. Puede ser con agua, café o lo que tengas a mano: el gesto es lo que importa." },
+  { title: "La receta de casa", message: "Recuerda una comida que te sepa a hogar. Si tienes la receta, compártela; si no, guarda el sabor en la memoria." },
+  { title: "Un plan sin complicaciones", message: "Invita a alguien a compartir algo sencillo contigo: una charla, un paseo o una merienda. No hace falta más para hacer un buen recuerdo." },
+  { title: "Cena romántica", message: "Hoy la sorpresa es para compartir: nos espera una cena romántica, preparada con mucho cariño. Reserva esta noche para nosotros; quiero que sea un recuerdo muy especial." },
+  { title: "Un deseo para alguien más", message: "Piensa en algo bonito que quieras para una persona que quieres. Si puedes, díselo hoy; los deseos también son regalos." },
+  { title: "Descanso merecido", message: "Baja un poquito el ritmo. No necesitas tener todo listo para merecer descansar y disfrutar lo que ya está aquí." },
+  { title: "Una tradición nueva", message: "Elige una tradición pequeñita para repetir cada año: una foto, una receta, un paseo o una canción. Esta puede ser la primera vez." },
+  { title: "La mesa se llena de historias", message: "Cuando compartas algo rico, pregunta por un recuerdo feliz. Las mejores sobremesas siempre guardan una historia más." },
+  { title: "Mañana ya es Nochebuena", message: "La espera casi termina. Deja preparado algo que te haga ilusión para mañana y acuérdate: no tiene que salir perfecto para ser especial." },
+  { title: "Feliz Navidad", message: "Llegaste al día 24. Ojalá esta Navidad te encuentre rodeada de cariño, momentos tranquilos y motivos para sonreír. Lo mejor de estos días es compartirlos contigo." },
+];
+
+const grid = document.querySelector("#calendar-grid");
+const yearLabel = document.querySelector("#calendar-year");
+const calendarNote = document.querySelector("#calendar-note");
+const params = new URLSearchParams(window.location.search);
+const requestedDay = Number(params.get("dia"));
+const validRequestedDay = Number.isInteger(requestedDay) && requestedDay >= 1 && requestedDay <= 24;
+const now = new Date();
+const isDecember = now.getMonth() === 11;
+const unlockedThrough = now.getMonth() < 11 ? 0 : now.getMonth() > 11 ? 24 : Math.min(now.getDate(), 24);
+
+yearLabel.textContent = String(now.getFullYear());
+
+function dayUrl(day) {
+  return `?dia=${day}`;
+}
+
+function createDoor(day) {
+  const isOpen = day <= unlockedThrough;
+  const door = document.createElement(isOpen ? "a" : "div");
+  const tone = ((day - 1) % 6) + 1;
+  door.className = `door door-tone-${tone}${isOpen ? "" : " door-locked"}`;
+  if (isOpen) {
+    door.href = dayUrl(day);
+    door.setAttribute("aria-label", `Abrir sorpresa del ${day} de diciembre`);
+    door.innerHTML = `<span class="door-bow" aria-hidden="true"><i></i></span><span class="door-number">${String(day).padStart(2, "0")}</span><span class="door-label">DESCUBRIR</span>`;
+  } else {
+    door.setAttribute("aria-label", `Día ${day}, se abre el ${day} de diciembre`);
+    door.setAttribute("aria-disabled", "true");
+    door.innerHTML = `<span class="door-bow" aria-hidden="true"><i></i></span><span class="door-number">${String(day).padStart(2, "0")}</span><span class="door-label">PRONTO</span>`;
+  }
+  return door;
+}
+
+for (let day = 1; day <= 24; day += 1) grid.append(createDoor(day));
+
+if (!isDecember) {
+  calendarNote.textContent = "Las puertas de diciembre se abrirán cuando empiece el mes.";
+} else if (unlockedThrough === 24) {
+  calendarNote.textContent = "¡Todas las puertas están abiertas! Feliz Navidad.";
+} else {
+  calendarNote.textContent = `Hoy puedes abrir hasta el día ${unlockedThrough}. Mañana habrá una nueva sorpresa.`;
+}
+
+function createDayView(day) {
+  const isOpen = day <= unlockedThrough;
+  const overlay = document.createElement("div");
+  overlay.className = "day-overlay";
+  overlay.setAttribute("role", "presentation");
+  const card = document.createElement("section");
+  card.className = `day-card${isOpen ? "" : " locked-card"}`;
+  card.setAttribute("role", "dialog");
+  card.setAttribute("aria-modal", "true");
+  card.setAttribute("aria-labelledby", "day-title");
+
+  if (isOpen) {
+    const surprise = surprises[day - 1];
+    const previous = day > 1 ? `<a class="day-nav-link" href="${dayUrl(day - 1)}" aria-label="Día anterior">← Anterior</a>` : `<span class="day-nav-link" aria-disabled="true">← Anterior</span>`;
+    const next = day < unlockedThrough ? `<a class="day-nav-link" href="${dayUrl(day + 1)}" aria-label="Día siguiente">Siguiente →</a>` : `<span class="day-nav-link" aria-disabled="true">Siguiente →</span>`;
+    const messageMarkup = surprise.paragraphs ? surprise.paragraphs.map((paragraph) => `<p class="day-message">${paragraph}</p>`).join("") : `<p class="day-message">${surprise.message}</p>`;
+    const signoffMarkup = surprise.signoff ? `<p class="day-signoff">${surprise.signoff.replace("\n", "<br>")}</p>` : "";
+    const albumMarkup = surprise.album ? '<a class="video-link album-link" href="./album.html" target="_blank" rel="noopener noreferrer">Abrir nuestro álbum <span aria-hidden="true">↗</span></a>' : "";
+    const couponMarkup = surprise.coupon ? '<div class="coupon-ticket" aria-label="Cupón canjeable por una noche de películas"><span class="coupon-kicker">UN CUPÓN ESPECIAL PARA TI</span><strong>Noche de pelis</strong><span class="coupon-validity">Canjeable cuando tú quieras <span aria-hidden="true">♥</span></span></div>' : "";
+    const choiceMarkup = surprise.choices ? `<div class="chocolate-choice"><p>Elige tu sorpresa:</p><div class="choice-buttons">${surprise.choices.map((choice) => `<button class="choice-button" type="button" data-choice="${choice}">${choice}</button>`).join("")}</div><p class="choice-feedback" aria-live="polite"></p></div>` : "";
+    card.classList.toggle("day-special", day === 17);
+    card.classList.toggle("day-coupon", Boolean(surprise.coupon));
+    const videoMarkup = surprise.videoId ? `<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/${surprise.videoId}" title="Canción dedicada para ti" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><a class="video-link" href="${surprise.videoUrl}" target="_blank" rel="noopener noreferrer">Abrir canción en YouTube <span aria-hidden="true">↗</span></a>` : "";
+    card.innerHTML = `<button class="day-close" type="button" aria-label="Cerrar sorpresa">×</button>${day === 17 ? '<p class="special-label">✳ UNA NOCHE SOLO PARA NOSOTROS ✳</p>' : ""}<p class="day-date">DICIEMBRE · DÍA ${String(day).padStart(2, "0")}</p><span class="day-number" aria-hidden="true">${String(day).padStart(2, "0")}</span><h2 class="day-title" id="day-title">${surprise.title}</h2>${couponMarkup}${messageMarkup}${signoffMarkup}${albumMarkup}${videoMarkup}${choiceMarkup}<div class="day-decoration" aria-hidden="true">✳</div><nav class="day-nav" aria-label="Navegación entre días">${previous}<a class="day-home" href="./index.html">Ver las 24 puertas</a>${next}</nav>`;
+  } else {
+    card.innerHTML = `<button class="day-close" type="button" aria-label="Cerrar">×</button><span class="locked-icon" aria-hidden="true">✳</span><p class="day-date">DICIEMBRE · DÍA ${String(day).padStart(2, "0")}</p><span class="day-number" aria-hidden="true">${String(day).padStart(2, "0")}</span><h2 class="day-title" id="day-title">Todavía falta un poquito</h2><p class="day-message">Esta puerta se abrirá el ${day} de diciembre. La sorpresa te espera; vuelve cuando llegue su día.</p><nav class="day-nav"><a class="day-home" href="./index.html">Volver al calendario</a></nav>`;
+  }
+
+  overlay.append(card);
+  document.body.append(overlay);
+  document.body.classList.add("has-overlay");
+  card.querySelector(".day-close").focus();
+
+  const close = () => {
+    overlay.remove();
+    document.body.classList.remove("has-overlay");
+    window.history.replaceState({}, "", window.location.pathname);
+    if (validRequestedDay) grid.querySelector(`a[href="${dayUrl(day)}"]`)?.focus();
+  };
+  card.querySelector(".day-close").addEventListener("click", close);
+  const choiceFeedback = card.querySelector(".choice-feedback");
+  if (choiceFeedback) {
+    try {
+      const savedChoice = window.localStorage.getItem("carolina-chocolate-choice");
+      if (savedChoice) choiceFeedback.textContent = `¡Listo! Te guardé un chocolate ${savedChoice}.`;
+    } catch { /* El calendario sigue funcionando si el navegador bloquea el almacenamiento local. */ }
+    card.querySelectorAll(".choice-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        const choice = button.dataset.choice;
+        try { window.localStorage.setItem("carolina-chocolate-choice", choice); } catch { /* La elección se muestra igualmente durante esta visita. */ }
+        choiceFeedback.textContent = `¡Listo! Te guardé un chocolate ${choice}.`;
+        card.querySelectorAll(".choice-button").forEach((option) => option.setAttribute("aria-pressed", String(option === button)));
+      });
+    });
+  }
+  overlay.addEventListener("click", (event) => { if (event.target === overlay) close(); });
+  document.addEventListener("keydown", function onEscape(event) {
+    if (event.key === "Escape") {
+      close();
+      document.removeEventListener("keydown", onEscape);
+    }
+  });
+}
+
+if (validRequestedDay) createDayView(requestedDay);

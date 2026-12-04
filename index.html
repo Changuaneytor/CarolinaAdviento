@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#8f1638" />
+    <meta name="description" content="Abre una sorpresa de Navidad cada día, del 1 al 24 de diciembre." />
+    <title>Carolina TeAmo · Calendario de Adviento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="wordmark" href="./index.html" aria-label="Calendario de Adviento, inicio">
+          <span class="wordmark-mark" aria-hidden="true"><svg class="wordmark-heart" viewBox="0 0 24 24" focusable="false"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z" /></svg></span>
+          <span>Carolina <span class="wordmark-light">TeAmo</span></span>
+        </a>
+        <div class="topbar-note"><span class="tiny-star" aria-hidden="true">✳</span> Una pequeña alegría cada día</div>
+        <a class="topbar-link" href="#calendario">Ir al calendario <span aria-hidden="true">↓</span></a>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> DICIEMBRE, CON CARIÑO</p>
+            <h1 id="hero-title">Un calendario<br /><em>mío para ti.</em></h1>
+            <p class="hero-description">Veinticuatro días, veinticuatro sorpresas. No me alcanzó para comprarte el calendario que querías, entonces lo hice digital, con sorpresas de mí para ti.</p>
+            <a class="hero-cta" href="#calendario">Descubrir el calendario <span aria-hidden="true">↘</span></a>
+            <p class="hero-footnote"><span class="footnote-spark" aria-hidden="true">✦</span> Del 1 al 24 de diciembre</p>
+          </div>
+
+          <div class="hero-art" aria-label="Ilustración navideña: un regalo rojo con un lazo rosa" role="img">
+            <div class="art-glow"></div>
+            <span class="art-spark spark-one" aria-hidden="true">✳</span>
+            <span class="art-spark spark-two" aria-hidden="true">✧</span>
+            <span class="art-spark spark-three" aria-hidden="true">✦</span>
+            <span class="art-spark spark-four" aria-hidden="true">✧</span>
+            <div class="moon"></div>
+            <div class="gift-shadow"></div>
+            <div class="gift-box"><div class="gift-lid"></div><div class="gift-ribbon-v"></div><div class="gift-ribbon-h"></div><div class="gift-bow bow-left"></div><div class="gift-bow bow-right"></div><div class="gift-bow-knot"></div><span class="gift-snowflake" aria-hidden="true">✳</span></div>
+            <div class="art-caption"><span>para ti,</span><strong>con mucho amor</strong></div>
+          </div>
+        </section>
+
+        <section id="calendario" class="calendar-section" aria-labelledby="calendar-title">
+          <div class="calendar-heading">
+            <div>
+              <p class="eyebrow calendar-eyebrow">ELIGE UNA PUERTA</p>
+              <h2 id="calendar-title">Para Carolina con mucho amor</h2>
+            </div>
+            <p class="calendar-help"><span class="help-lock" aria-hidden="true">✳</span> Una puerta nueva se abre cada día</p>
+          </div>
+          <div class="calendar-frame">
+            <div class="calendar-topline"><span>24 DÍAS DE MAGIA</span><span class="calendar-year" id="calendar-year"></span></div>
+            <div class="calendar-grid" id="calendar-grid" aria-label="Puertas del calendario de Adviento"></div>
+            <div class="calendar-legend"><span class="legend-dot legend-open"></span> Ya puedes abrir <span class="legend-dot legend-closed"></span> Pronto se abrirá</div>
+          </div>
+          <p class="calendar-note" id="calendar-note" aria-live="polite"></p>
+        </section>
+
+        <section class="closing-note" aria-label="Mensaje navideño">
+          <span class="closing-star" aria-hidden="true">✳</span>
+          <p>Mi amor, te amo. No sabía qué más poner aquí, <em>dea.</em></p>
+          <span class="closing-star" aria-hidden="true">✳</span>
+        </section>
+      </main>
+
+      <footer class="footer"><span>Hecho con cariño para Carolina</span><span>Que nunca te falte un poquito de amor <span aria-hidden="true">♥</span></span></footer>
+    </div>
+  </body>
+</html>
