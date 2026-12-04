@@ -12,7 +12,7 @@ const surprises = [
   { title: "Tu chocolate favorito", message: "Quiero invitarte a algo rico, pero esta vez tú eliges: ¿se te antoja más un chocolate Dubai o un Jet?", choices: ["Dubai", "Jet"] },
   { title: "Una canción para ti", message: "Te dedico esta canción, me recuerda a ti.", videoId: "jOL3mQWrOYs", videoUrl: "https://www.youtube.com/watch?v=jOL3mQWrOYs" },
   { title: "Cupón para una noche de pelis", message: "Puedes escoger cuándo quieres nuestra noche de pelis, la película que quieras y el lugar: el cine o la casa. Y, si los dos queremos, con final feliz y en la pose que tú quieras.", coupon: true },
-  { title: "Un deseo pequeñito", message: "Pide un deseo para esta Navidad. Guárdalo cerquita del corazón y date permiso de imaginarlo cumplido." },
+  { title: "Bono para escoger tu perfume", message: "Este bono es para ir a escoger el perfume que quieras. Quiero acompañarte a probar opciones y que elijas el que más te guste. Te lo regalo con todo mi amor.", coupon: true },
   { title: "Dulce pausa", message: "Busca algo rico, sírvete un pedacito y disfrútalo despacio. Esta pausa también cuenta como un plan." },
   { title: "La foto favorita", message: "Vuelve a una foto de este año que te haga sonreír. Qué bonito todo lo que has vivido para llegar hasta aquí." },
   { title: "Una vuelta bajo las luces", message: "Si puedes, sal a dar un paseo y mira las luces de tu barrio. Si no, asómate un momento: diciembre también pasa por la ventana." },
