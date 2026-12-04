@@ -49,6 +49,7 @@ video.memory-media { object-fit: contain; }
 .memory-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 1px 1px; }
 .remove-memory { flex: none; padding: 6px 4px; border: 0; background: none; color: var(--berry); cursor: pointer; font: 600 10px var(--body); text-decoration: underline; text-underline-offset: 3px; }
 .memory-caption-title { margin: 9px 1px 0; color: var(--berry); font-family: var(--display); font-size: 16px; font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
+.memory-caption-description { margin: 5px 1px 0; color: var(--muted); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
 .lightbox-open { overflow: hidden; }
 .photo-lightbox { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; padding: clamp(12px, 4vw, 42px); background: rgba(36, 13, 21, .88); backdrop-filter: blur(8px); }
 .lightbox-dialog { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; width: min(1160px, 100%); max-height: calc(100dvh - 30px); border: 1px solid rgba(255,255,255,.2); background: #24151b; box-shadow: 0 30px 100px rgba(0,0,0,.35); }
@@ -60,12 +61,18 @@ video.memory-media { object-fit: contain; }
 .lightbox-nav:disabled { opacity: .35; cursor: default; }
 .lightbox-stage { display: grid; min-height: 180px; place-items: center; overflow: hidden; padding: 28px 74px 18px; }
 .lightbox-image { display: block; max-width: 100%; max-height: calc(100dvh - 150px); object-fit: contain; touch-action: pan-y; user-select: none; }
-.lightbox-caption { margin: 0; padding: 0 18px 20px; color: #f3dfe1; font-family: var(--display); font-size: 16px; line-height: 1.4; text-align: center; overflow-wrap: anywhere; }
+.lightbox-caption { display: grid; gap: 5px; margin: 0; padding: 0 18px 20px; color: #f3dfe1; line-height: 1.4; text-align: center; overflow-wrap: anywhere; }
+.lightbox-caption-title { margin: 0; font-family: var(--display); font-size: 19px; }
+.lightbox-caption-description { margin: 0; font-size: 14px; }
+.caption-fields { display: grid; gap: 8px; margin-top: 9px; }
 .caption-field { display: grid; gap: 5px; margin: 5px 1px 1px; }
-.caption-field > span { color: #8d7375; font-size: 9px; font-weight: 700; letter-spacing: .04em; }
-.caption-field textarea { width: 100%; min-height: 52px; resize: vertical; padding: 8px; border: 1px solid #ead6d3; background: #fffdfa; color: var(--ink); font: 11px/1.5 var(--body); }
-.caption-field textarea::placeholder { color: #9b8583; }
-.caption-field textarea:focus-visible { outline: 2px solid #d24f73; outline-offset: 2px; }
+.caption-field > span { color: #8d7375; font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+.caption-field input, .caption-field textarea { width: 100%; padding: 9px; border: 1px solid #ead6d3; border-radius: 2px; background: #fffdfa; color: var(--ink); font: 12px/1.5 var(--body); }
+.caption-field input { min-height: 40px; }
+.caption-field textarea { min-height: 64px; resize: vertical; }
+.caption-field input::placeholder, .caption-field textarea::placeholder { color: #9b8583; }
+.caption-field input:disabled, .caption-field textarea:disabled { background: #f3efec; color: #796f6d; cursor: not-allowed; }
+.caption-field input:focus-visible, .caption-field textarea:focus-visible { outline: 2px solid #d24f73; outline-offset: 2px; }
 .empty-state { display: grid; justify-items: center; padding: 43px 20px 49px; border: 1px dashed #d9bebc; background: rgba(255,255,255,.35); text-align: center; }
 .empty-ornament { display: grid; width: 44px; height: 44px; place-items: center; margin-bottom: 12px; border: 1px solid #e2c8c6; border-radius: 50%; color: var(--berry); font-size: 21px; }
 .empty-state h2 { margin: 0 0 7px; font-family: var(--display); font-size: 22px; font-weight: 500; }

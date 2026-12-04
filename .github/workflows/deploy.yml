@@ -29,7 +29,7 @@ jobs:
       - name: Preparar y subir el sitio
         run: |
           mkdir -p public
-          cp index.html styles.css app.js album.html album.css album.js album-assets.js public/
+          cp index.html styles.css app.js album.html album.css album.js album-config.js album-assets.js public/
           find fotos/album -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.gif' -o -iname '*.mp4' -o -iname '*.webm' -o -iname '*.mov' \) -exec cp --parents {} public/ \;
       - name: Subir el sitio como artefacto
         uses: actions/upload-pages-artifact@v4
