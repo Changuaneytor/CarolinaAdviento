@@ -18,7 +18,7 @@ const surprises = [
   { title: "Una carta escrita a mano", message: "Tu carta ya está lista. Canjea este bono y te la llevo en persona, con todo mi cariño. ♥", coupon: { title: "Carta escrita a mano", validity: "Canjeable para recibirla en persona" } },
   { title: "Bono para jugar bádminton o el deporte que tú elijas", message: "Canjea este bono para ir a jugar bádminton o cualquier otro deporte que te guste. Tú eliges cuál; yo feliz de acompañarte. ♥", coupon: { title: "Tu deporte favorito", validity: "Canjeable por una salida deportiva juntos" } },
   { title: "Bono para comprar un corrector nuevo", message: "Canjea este bono para que vayamos a comprar un corrector nuevo. Tú eliges el que más te guste. ♥", coupon: { title: "Un corrector nuevo", validity: "Canjeable para elegir el tuyo" } },
-  { title: "Un recuerdo que abriga", message: "Piensa en una Navidad que recuerdes con cariño. ¿Qué detalle la hacía especial? Tal vez puedas traer un poquito de eso a hoy." },
+  { title: "Preparemos un pavé de leche Klim juntos", message: "Hoy quiero que preparemos juntos un pavé de leche Klim. Busquemos los ingredientes, armemos el postre y disfrutemos algo rico hecho por nosotros. ♥" },
   { title: "Tu lista de cosas buenas", message: "Anota tres cosas pequeñas que hayan salido bien últimamente. No tienen que ser extraordinarias para merecer un lugar en la lista." },
   { title: "Un ratito al aire libre", message: "Respira profundo junto a una ventana o da una vuelta corta. A veces el mejor regalo es hacer espacio para volver a empezar." },
   { title: "Un brindis adelantado", message: "Brinda por ti y por todo lo que has superado este año. Puede ser con agua, café o lo que tengas a mano: el gesto es lo que importa." },
